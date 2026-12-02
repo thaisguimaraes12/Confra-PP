@@ -365,7 +365,7 @@ function tab(id){
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if(b) tab(b.dataset.t); });
 $("goConf").onclick = () => tab("tConf");
 $("goMur").onclick = () => tab("tMur");
-$("lnkAdm").onclick = () => { tab("tAdm"); try{ const s = sessionStorage.getItem("confra_s"); if(s && !senha){ senha = s; carrega(); } }catch(_){} };
+$("lnkAdm").onclick = () => { tab("tAdm"); try{ sessionStorage.removeItem("confra_s") }catch(_){} };
 
 let aberto = false;
 function entra(){
@@ -529,7 +529,7 @@ async function carrega(){
   const err = $("admErr"); err.classList.add("hide");
   try{
     dados = await api("listar",{senha}) || [];
-    try{ sessionStorage.setItem("confra_s",senha) }catch(_){}
+    
     $("admLogin").classList.add("hide"); $("admView").classList.remove("hide");
     render(); renderAdmRecados();
   }catch(ex){
