@@ -53,8 +53,9 @@ h1,h2,h3{font-family:var(--serif);margin:0}
 .cdf{font:italic 400 1.3rem var(--serif);text-align:center;padding:6px 0}
 .cdc{margin:6px 0 0;text-align:center;color:var(--gold-d);font-weight:600;font-size:.82rem}
 
-.info{margin:22px 0 4px;display:grid;gap:14px}
-.info div{display:flex;gap:14px;align-items:flex-start}
+.info{margin:24px 0 4px;display:grid;gap:16px}
+.info div{display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left}
+.info .ico{display:grid;place-items:center;font-size:0;line-height:0}
 .ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold-s);color:var(--gold-d)}
 .info div:nth-child(2) .ico{background:var(--peach)}.info div:nth-child(3) .ico{background:var(--lav)}
 .info small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
@@ -165,6 +166,19 @@ textarea.field{resize:vertical;min-height:84px}
 .hint.go{animation:none;opacity:0;transition:opacity .3s}
 @keyframes fade{from{opacity:.4}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+.title,.sub,.q,.msg,.foot,.dots{text-align:center}
+.dots{justify-content:center}
+.screen.pad>div>.prazo,#boxForm{text-align:center}
+.pick{justify-content:flex-start;text-align:left}
+.eb{text-align:center!important}
+#admView .eb{text-align:center!important}
+.row2{max-width:420px;margin-left:auto;margin-right:auto}
+.msg .soft{text-align:center}
+.nota{text-align:center}
+.btn{max-width:420px;margin-left:auto;margin-right:auto}
+.err{text-align:center}
+.bar{justify-content:center}
+.stats{max-width:420px;margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body class="lock">
@@ -287,6 +301,7 @@ textarea.field{resize:vertical;min-height:84px}
       <input class="field" type="password" id="senha" placeholder="Senha" autocomplete="current-password">
       <div class="err hide" id="admErr"></div>
       <button class="btn" id="btnEntrar" type="button" style="margin-top:14px">Entrar</button>
+      <button class="back" type="button" id="btnVoltaCon">← Voltar ao convite</button>
     </div>
     <div id="admView" class="hide">
       <div class="stats">
@@ -298,7 +313,7 @@ textarea.field{resize:vertical;min-height:84px}
       <div class="bar">
         <button class="btn2" id="btnAtu" type="button">Atualizar</button>
         <button class="btn2" id="btnCsv" type="button">Baixar CSV</button>
-        <button class="btn2" id="btnSair" type="button">Sair</button>
+        <button class="btn2" id="btnSair" type="button">Sair do organizador</button>
       </div>
       <div id="lista"></div>
       <p class="eb" style="margin-top:26px;text-align:left">Recados do mural</p>
@@ -521,10 +536,11 @@ $("btnAlt").onclick = () => { $("boxOk").classList.add("hide"); $("boxForm").cla
 ir("pres");
 
 // ---- organizador ----
+$("btnVoltaCon").onclick = () => tab("tCon");
 $("btnEntrar").onclick = () => { senha = $("senha").value; carrega(); };
 $("senha").addEventListener("keydown", e => { if(e.key==="Enter"){ senha=$("senha").value; carrega(); }});
 $("btnAtu").onclick = carrega;
-$("btnSair").onclick = () => { senha=""; try{sessionStorage.removeItem("confra_s")}catch(_){} $("admView").classList.add("hide"); $("admLogin").classList.remove("hide"); $("senha").value=""; };
+$("btnSair").onclick = () => { tab("tCon"); senha=""; try{sessionStorage.removeItem("confra_s")}catch(_){} $("admView").classList.add("hide"); $("admLogin").classList.remove("hide"); $("senha").value=""; };
 async function carrega(){
   const err = $("admErr"); err.classList.add("hide");
   try{
